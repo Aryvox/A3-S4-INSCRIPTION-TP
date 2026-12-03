@@ -1,3 +1,20 @@
+default:
+  image: bash:5.2
+
+tests_controle:
+  script:
+    - bash tests/test-controle.sh
+
 controle_sauvegardes:
   script:
-    - bash scripts/check-backups.sh journaux/nuit.tsv
+    - |
+      printf '%s\n' "$CI_COMMIT_SHA" > commit.txt
+      code=0
+      bash scripts/verifier-sauvegardes.sh config/services-production.txt journaux/nuit.tsv production > rapport.txt || code=$?
+      cat rapport.txt
+      exit "$code"
+  artifacts:
+    when: always
+    paths:
+      - rapport.txt
+      - commit.txt
