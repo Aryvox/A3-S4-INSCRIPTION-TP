@@ -16,7 +16,11 @@ if [[ -n "$journal_restaurations" && ! -r "$journal_restaurations" ]]; then
 fi
 
 
+<<<<<<< HEAD
 sortie=$(awk -F '\t' \
+=======
+awk -F '\t' \
+>>>>>>> origin/incident
     -v environnement="$environnement" \
     -v journal_restaurations="$journal_restaurations" '
     FILENAME == ARGV[1] {
@@ -66,7 +70,10 @@ sortie=$(awk -F '\t' \
         }
 
         succes = 0
+<<<<<<< HEAD
         p_verdict = ""
+=======
+>>>>>>> origin/incident
 
         for (i = 1; i <= nombre; i++) {
             service = ordre[i]
@@ -86,28 +93,40 @@ sortie=$(awk -F '\t' \
 
                 if (id == "") {
                     printf "inscriptions : STOP - identifiant de sauvegarde absent\n"
+<<<<<<< HEAD
                     p_verdict = "STOP"; p_id = ""
                     p_raison = "identifiant de sauvegarde absent"
+=======
+>>>>>>> origin/incident
                     continue
                 }
 
                 if (!(id in restauration_statut)) {
                     printf "inscriptions : STOP - aucune restauration réussie pour %s\n", id
+<<<<<<< HEAD
                     p_verdict = "STOP"; p_id = id
                     p_raison = "aucune restauration de cet identifiant en " environnement
+=======
+>>>>>>> origin/incident
                     continue
                 }
 
                 if (restauration_statut[id] != "OK") {
                     printf "inscriptions : STOP - restauration %s pour %s\n", restauration_statut[id], id
+<<<<<<< HEAD
                     p_verdict = "STOP"; p_id = id
                     p_raison = "dernière restauration " restauration_statut[id] " à " restauration_heure[id]
+=======
+>>>>>>> origin/incident
                     continue
                 }
 
                 printf "inscriptions : SAUVEGARDE OK ; RESTAURATION OK (%s)\n", id
+<<<<<<< HEAD
                 p_verdict = "GO"; p_id = id
                 p_raison = "restauration OK à " restauration_heure[id]
+=======
+>>>>>>> origin/incident
                 succes++
                 continue
             }
@@ -119,6 +138,7 @@ sortie=$(awk -F '\t' \
         printf "%s : %d/%d sauvegardes OK (%s)\n",
             succes == nombre ? "GO" : "STOP", succes, nombre, environnement
 
+<<<<<<< HEAD
         # Sans journal de restaurations ou sans ligne Inscriptions OK : pas de preuve.
         if (journal_restaurations != "" && p_verdict == "") {
             p_verdict = "STOP"; p_id = ""
@@ -152,3 +172,8 @@ if [[ -n "$preuve" ]]; then
 fi
 
 exit "$code"
+=======
+        exit (succes == nombre ? 0 : 1)
+    }
+' "$inventaire" "$journal"
+>>>>>>> origin/incident
