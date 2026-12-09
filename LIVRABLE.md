@@ -48,13 +48,13 @@ Cause : le script affiche « GO : 2/2 contrôles OK (production) » au lieu de �
 ### Q3 · Décision de livraison
 
 Branche : livraison-matin
-SHA de la version : [À compléter]
+SHA de la version : 89a6a83
 Résultats observés :
-restaurations-ok.tsv : [Résultat réellement obtenu]
-restaurations-absentes.tsv : [Résultat réellement obtenu]
-restaurations-echec.tsv : [Résultat réellement obtenu]
+restaurations-ok.tsv : Réussi
+restaurations-absentes.tsv : Réussi
+restaurations-echec.tsv : Réussi
 
-Décision : [GO ou STOP selon les résultats réellement observés].
+Décision : GO.
 
 - SHA du code testé avant la rédaction de cette réponse
 - Commandes, journaux, verdicts et codes de sortie
