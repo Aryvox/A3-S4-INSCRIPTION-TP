@@ -107,7 +107,7 @@ awk -F '\t' \
             succes++
         }
 
-        printf "%s : %d/%d contrôles OK (%s)\n",
+        printf "%s : %d/%d sauvegardes OK (%s)\n",
             succes == nombre ? "GO" : "STOP", succes, nombre, environnement
 
         exit (succes == nombre ? 0 : 1)
