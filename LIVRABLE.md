@@ -134,3 +134,19 @@ Pour chaque membre, signer une observation, identifier la révision examinée, e
 =======
   .gitlab-ci.yml, pour que ce contrôle soit fait automatiquement à chaque push.
 >>>>>>> origin/incident
+**Sullyvan (flosullysd-dev)**
+- Hypothèse (Q4) : le contrôle aurait retenu la restauration de recette (03:25,
+  OK) au lieu de celle de production (03:00, ECHEC). Sur a7d4bd4, le ticket
+  donnait déjà STOP (code 1) et le témoin GO (code 0) : hypothèse fausse, mais
+  le rapport n'affichait pas l'environnement de la preuve.
+- Commits (Q5) : 7959312 (journaux du ticket et du témoin), 82d5449 (fonction
+  d'affichage de la preuve et son test), 63aed77 (vérification sur le ticket et
+  le témoin). Le commit 4089bf2 contenait des marqueurs de conflit dans
+  scripts/verifier-sauvegardes.sh : je les ai retirés dans aa927bd.
+- Résultats (Q6) sur aa927bd : test-controle.sh et test-restauration.sh code 0 ;
+  ticket → STOP code 1 (« preuve manquante en production, dernière restauration
+  ECHEC à 03:00 ») ; témoin → GO code 0 (« environnement=production, restauration
+  OK à 03:00 »). Décision : ne pas lancer la restauration d'Inscriptions en
+  production, aucune restauration n'y a réussi pour INS-20261209-001.
+  Reste à vérifier : tests/test-rapport.sh attend mon format de ligne
+  « preuve », différent de celui retenu par Johan ; il faut harmoniser le format.
