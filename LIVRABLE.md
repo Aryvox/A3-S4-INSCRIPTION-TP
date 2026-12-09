@@ -93,7 +93,6 @@ restaurations-echec.tsv : STOP, code 1.
   Vérification suivante : la CI n'appelle le script qu'avec 3 arguments et ne
   lance pas test-restauration.sh ; il faudrait ajouter le 4e argument (le
   journal des restaurations) et le job tests/test-restauration.sh dans
-<<<<<<< HEAD
   .gitlab-ci.yml, pour que ce contrôle soit fait automatiquement à chaque push.
 
   ## Partie 2 · Reprise de notre fonctionnalité
@@ -131,9 +130,7 @@ Pour chaque membre, signer une observation, identifier la révision examinée, e
 - [ ] La branche du matin pointe toujours sur le SHA figé à 11 h 50.
 - [ ] Le dépôt contient seulement des données fictives et des preuves du TP.
 - [ ] J’ai envoyé le lien avant 12 h 50 et conservé la référence du formulaire.
-=======
   .gitlab-ci.yml, pour que ce contrôle soit fait automatiquement à chaque push.
->>>>>>> origin/incident
 **Sullyvan (flosullysd-dev)**
 - Hypothèse (Q4) : le contrôle aurait retenu la restauration de recette (03:25,
   OK) au lieu de celle de production (03:00, ECHEC). Sur a7d4bd4, le ticket
