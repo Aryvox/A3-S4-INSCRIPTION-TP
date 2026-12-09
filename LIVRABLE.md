@@ -1,7 +1,7 @@
 # Git A3 · Contrôle des sauvegardes d’Inscriptions
 
-- URL de notre dépôt GitHub public
-- Participant 1 · Nom : DAUMAS · Prénom : Johan · Compte GitHub : Aryvoxx
+- URL de notre dépôt GitHub public : https://github.com/Aryvox/A3-S4-INSCRIPTION-TP
+- Participant 1 · Nom : DAUMAS · Prénom : Johan · Compte GitHub : Aryvox
 - Participant 2 · Nom : DUFOUR · Prénom : Sullyvan · Compte GitHub : flosullysd-dev
 
 ## Partie 1 · Version figée à 11 h 50
