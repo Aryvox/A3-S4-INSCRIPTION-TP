@@ -16,7 +16,7 @@ if [[ -n "$journal_restaurations" && ! -r "$journal_restaurations" ]]; then
 fi
 
 
-awk -F '\t' \
+sortie=$(awk -F '\t' \
     -v environnement="$environnement" \
     -v journal_restaurations="$journal_restaurations" '
     FILENAME == ARGV[1] {
@@ -66,6 +66,7 @@ awk -F '\t' \
         }
 
         succes = 0
+        p_verdict = ""
 
         for (i = 1; i <= nombre; i++) {
             service = ordre[i]
@@ -85,20 +86,28 @@ awk -F '\t' \
 
                 if (id == "") {
                     printf "inscriptions : STOP - identifiant de sauvegarde absent\n"
+                    p_verdict = "STOP"; p_id = ""
+                    p_raison = "identifiant de sauvegarde absent"
                     continue
                 }
 
                 if (!(id in restauration_statut)) {
                     printf "inscriptions : STOP - aucune restauration réussie pour %s\n", id
+                    p_verdict = "STOP"; p_id = id
+                    p_raison = "aucune restauration de cet identifiant en " environnement
                     continue
                 }
 
                 if (restauration_statut[id] != "OK") {
                     printf "inscriptions : STOP - restauration %s pour %s\n", restauration_statut[id], id
+                    p_verdict = "STOP"; p_id = id
+                    p_raison = "dernière restauration " restauration_statut[id] " à " restauration_heure[id]
                     continue
                 }
 
                 printf "inscriptions : SAUVEGARDE OK ; RESTAURATION OK (%s)\n", id
+                p_verdict = "GO"; p_id = id
+                p_raison = "restauration OK à " restauration_heure[id]
                 succes++
                 continue
             }
@@ -110,6 +119,36 @@ awk -F '\t' \
         printf "%s : %d/%d sauvegardes OK (%s)\n",
             succes == nombre ? "GO" : "STOP", succes, nombre, environnement
 
+        # Sans journal de restaurations ou sans ligne Inscriptions OK : pas de preuve.
+        if (journal_restaurations != "" && p_verdict == "") {
+            p_verdict = "STOP"; p_id = ""
+            p_raison = "inscriptions absent ou sauvegarde en échec"
+        }
+        if (p_verdict != "")
+            printf "@@PREUVE\037%s\037%s\037%s\037%s\n", p_verdict, environnement, p_id, p_raison
+
         exit (succes == nombre ? 0 : 1)
     }
-' "$inventaire" "$journal"
+' "$inventaire" "$journal")
+code=$?
+
+# Séparateur \037 (et non tabulation : une tabulation vide serait fusionnée).
+# La ligne @@PREUVE transmet quatre valeurs : verdict, environnement,
+# identifiant, raison. Elle n'est pas affichée telle quelle.
+preuve=
+while IFS= read -r ligne; do
+    if [[ "$ligne" == @@PREUVE$'\037'* ]]; then
+        preuve=$ligne
+    else
+        printf '%s\n' "$ligne"
+    fi
+done <<< "$sortie"
+
+if [[ -n "$preuve" ]]; then
+    IFS=$'\037' read -r _ p_verdict p_env p_id p_raison <<< "$preuve"
+    # shellcheck source=afficher-preuve.sh
+    source "$(dirname "${BASH_SOURCE[0]}")/afficher-preuve.sh"
+    afficher_preuve "$p_verdict" "$p_env" "$p_id" "$p_raison"
+fi
+
+exit "$code"

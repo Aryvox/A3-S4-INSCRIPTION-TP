@@ -93,4 +93,60 @@ restaurations-echec.tsv : STOP, code 1.
   Vérification suivante : la CI n'appelle le script qu'avec 3 arguments et ne
   lance pas test-restauration.sh ; il faudrait ajouter le 4e argument (le
   journal des restaurations) et le job tests/test-restauration.sh dans
+<<<<<<< HEAD
   .gitlab-ci.yml, pour que ce contrôle soit fait automatiquement à chaque push.
+
+  ## Partie 2 · Reprise de notre fonctionnalité
+
+- Lien et SHA figé de livraison-matin
+- Lien de notre branche incident, issue de livraison-matin
+
+### Q4 · Hypothèse et reproduction
+
+La sélection des preuves de restauration ne filtre peut-être pas correctement l'environnement. Le contrôle pourrait retenir une preuve de recette alors que la décision concerne la production.
+
+Pour vérifier cette hypothèse, il faut comparer, pour le même identifiant de sauvegarde, les lignes de production et de recette dans journaux/restaurations-ticket.tsv.
+
+- Hypothèse écrite avant édition
+- Commande et résultat réellement observé sur la version du matin
+
+### Q5 · Changement repris
+
+- SHA du commit du matin concerné
+- Diff ou explication précise du changement
+- Pour chaque membre : changement réalisé et SHA de ses commits de reprise, si disponibles
+
+### Q6 · Décision pour l’équipe de garde
+
+- Résultat du ticket et du témoin sain
+- Décision et preuve manquante, le cas échéant
+
+Pour chaque membre, signer une observation, identifier la révision examinée, expliquer son effet sur la décision et proposer la prochaine vérification.
+
+## Vérification finale
+
+- [ ] Notre dépôt GitHub et ses branches s’ouvrent sans connexion.
+- [ ] LIVRABLE.md est sur main avec les deux parties et les six réponses.
+- [ ] Les SHA, la pull request et les résultats cités sont consultables.
+- [ ] La branche du matin pointe toujours sur le SHA figé à 11 h 50.
+- [ ] Le dépôt contient seulement des données fictives et des preuves du TP.
+- [ ] J’ai envoyé le lien avant 12 h 50 et conservé la référence du formulaire.
+=======
+  .gitlab-ci.yml, pour que ce contrôle soit fait automatiquement à chaque push.
+>>>>>>> origin/incident
+**Sullyvan (flosullysd-dev)**
+- Hypothèse (Q4) : le contrôle aurait retenu la restauration de recette (03:25,
+  OK) au lieu de celle de production (03:00, ECHEC). Sur a7d4bd4, le ticket
+  donnait déjà STOP (code 1) et le témoin GO (code 0) : hypothèse fausse, mais
+  le rapport n'affichait pas l'environnement de la preuve.
+- Commits (Q5) : 7959312 (journaux du ticket et du témoin), 82d5449 (fonction
+  d'affichage de la preuve et son test), 63aed77 (vérification sur le ticket et
+  le témoin). Le commit 4089bf2 contenait des marqueurs de conflit dans
+  scripts/verifier-sauvegardes.sh : je les ai retirés dans aa927bd.
+- Résultats (Q6) sur aa927bd : test-controle.sh et test-restauration.sh code 0 ;
+  ticket → STOP code 1 (« preuve manquante en production, dernière restauration
+  ECHEC à 03:00 ») ; témoin → GO code 0 (« environnement=production, restauration
+  OK à 03:00 »). Décision : ne pas lancer la restauration d'Inscriptions en
+  production, aucune restauration n'y a réussi pour INS-20261209-001.
+  Reste à vérifier : tests/test-rapport.sh attend mon format de ligne
+  « preuve », différent de celui retenu par Johan ; il faut harmoniser le format.
